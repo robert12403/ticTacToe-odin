@@ -14,20 +14,26 @@ let Gameboard = {
 
 }
 
-let player = {
+let PlayerOne = {
+    name: "Name1",
+    symbol: "X"
+}
 
-    switchTurn: function () {
-        if (gameController.currentTurn === "X")
-            gameController.currentTurn = "O"
-        else gameController.currentTurn = "X"
-    }
+let PlayerTwo = {
+    name: "Name2",
+    symbol: "O"
 }
 
 let gameController = {
     selectRow: "",
     selectCol: "",
     finish: false,
-    currentTurn: "X",
+    currentTurn: PlayerOne.symbol,
+    switchTurn: function () {
+        if (gameController.currentTurn === PlayerOne.symbol)
+            gameController.currentTurn = PlayerTwo.symbol
+        else gameController.currentTurn = PlayerOne.symbol
+    },
     selectRowCol: function () {
         this.selectRow = prompt(`${this.currentTurn}'s turn. Select row (0-2):`)
         this.selectCol = prompt(`${this.currentTurn}'s turn. Select column (0-2):`)
@@ -71,7 +77,7 @@ let gameController = {
             Gameboard.showBoard()
             this.selectRowCol()
             this.checkWinner()
-            player.switchTurn()
+            this.switchTurn()
         }
     }
 }
