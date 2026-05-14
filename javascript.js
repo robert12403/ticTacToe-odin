@@ -16,7 +16,7 @@ let Gameboard = (function () {
     let board = [["", "", ""], ["", "", ""], ["", "", ""]]
 
     const announceWinner = function () {
-        Display.displayText(`The winner is ${gameController.getCurrentTurn()}!!`)
+        Display.displayText(`The winner is ${gameController.getCurrentTurnSymbol()} (${gameController.getCurrentTurnName()})!!`)
     }
 
     const reset = () => {
@@ -39,11 +39,11 @@ let PlayerTwo = Player("Name2", "O");
 
 let gameController = (function () {
     let finish = false
-    let currentTurn = PlayerOne.symbol
+    let currentTurn = PlayerOne
     const switchTurn = function () {
-        if (currentTurn === PlayerOne.symbol)
-            currentTurn = PlayerTwo.symbol
-        else currentTurn = PlayerOne.symbol
+        if (currentTurn === PlayerOne)
+            currentTurn = PlayerTwo
+        else currentTurn = PlayerOne
     }
 
     const checkWinner = function () {
@@ -77,26 +77,27 @@ let gameController = (function () {
 
     const handleTurn = function (row, col) {
         if (finish || Gameboard.board[row][col] !== "") return;
-        Gameboard.board[row][col] = currentTurn
+        Gameboard.board[row][col] = currentTurn.symbol
         Display.displayBoard(Gameboard.board)
         checkWinner()
         if (!finish) {
             switchTurn();
-            Display.displayText(`${currentTurn}'s turn`);
+            Display.displayText(`${currentTurn.symbol}'s turn (${currentTurn.name})`);
         }
     }
 
     const resetGame = () => {
         finish = false;
-        currentTurn = PlayerOne.symbol;
+        currentTurn = PlayerOne;
         Gameboard.reset();
         Display.displayBoard(Gameboard.board);
-        Display.displayText(`${currentTurn}'s turn`);
+        Display.displayText(`${currentTurn.symbol}'s turn (${currentTurn.name})`);
     };
 
-    const getCurrentTurn = () => currentTurn
+    const getCurrentTurnSymbol = () => currentTurn.symbol
+    const getCurrentTurnName = () => currentTurn.name
 
-    return { getCurrentTurn, handleTurn, resetGame }
+    return { getCurrentTurnSymbol, getCurrentTurnName, handleTurn, resetGame }
 })()
 
 const squares = document.querySelectorAll(".square")
@@ -113,3 +114,7 @@ const restart = document.querySelector("#restartBtn")
 restart.addEventListener("click", () => {
     gameController.resetGame();
 })
+
+PlayerOne.name = prompt("Player 1 name:")
+PlayerTwo.name = prompt("Player 2 name:")
+Display.displayText(`${gameController.getCurrentTurnSymbol()}'s turn (${gameController.getCurrentTurnName()})`);
