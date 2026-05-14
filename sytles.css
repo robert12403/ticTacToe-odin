@@ -1,1 +1,25 @@
-/* tba  */
+body {
+    background-color: rgb(206, 176, 93);
+}
+
+#table {
+    display: inline-grid;
+    grid-template: repeat(3, 100px)/repeat(3, 100px);
+    background-color: black;
+    gap: 4px;
+    margin: 30px;
+}
+
+#table div {
+    background-color: rgb(206, 176, 93);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: red;
+}
+
+#text {
+    margin: 30px;
+    font-size: 30px;
+}
