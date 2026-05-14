@@ -1,86 +1,88 @@
-let Gameboard = {
-    board: [["", "", ""], ["", "", ""], ["", "", ""]],
+let Gameboard = (function () {
+    let board = [["", "", ""], ["", "", ""], ["", "", ""]]
 
-    showBoard: function () {
+    const showBoard = function () {
         console.log("--------")
-        console.log(this.board[0])
-        console.log(this.board[1])
-        console.log(this.board[2])
-    },
-
-    announceWinner: function () {
-        console.log(`The winner is ${gameController.currentTurn}!!`)
+        console.log(board[0])
+        console.log(board[1])
+        console.log(board[2])
     }
 
+    const announceWinner = function () {
+        console.log(`The winner is ${gameController.getCurrentTurn()}!!`)
+    }
+    return { board, showBoard, announceWinner }
+})()
+
+const Player = (name, symbol) => {
+    return { name, symbol }
 }
 
-let PlayerOne = {
-    name: "Name1",
-    symbol: "X"
-}
+let PlayerOne = Player("Name1", "X");
+let PlayerTwo = Player("Name2", "O");
 
-let PlayerTwo = {
-    name: "Name2",
-    symbol: "O"
-}
-
-let gameController = {
-    selectRow: "",
-    selectCol: "",
-    finish: false,
-    currentTurn: PlayerOne.symbol,
-    switchTurn: function () {
-        if (gameController.currentTurn === PlayerOne.symbol)
-            gameController.currentTurn = PlayerTwo.symbol
-        else gameController.currentTurn = PlayerOne.symbol
-    },
-    selectRowCol: function () {
-        this.selectRow = prompt(`${this.currentTurn}'s turn. Select row (0-2):`)
-        this.selectCol = prompt(`${this.currentTurn}'s turn. Select column (0-2):`)
-        Gameboard.board[this.selectRow][this.selectCol] = this.currentTurn
-    },
-    checkWinner: function () {
+let gameController = (function () {
+    let selectRow = ""
+    let selectCol = ""
+    let finish = false
+    let currentTurn = PlayerOne.symbol
+    const switchTurn = function () {
+        if (currentTurn === PlayerOne.symbol)
+            currentTurn = PlayerTwo.symbol
+        else currentTurn = PlayerOne.symbol
+    }
+    const selectRowCol = function () {
+        selectRow = prompt(`${currentTurn}'s turn. Select row (0-2):`)
+        selectCol = prompt(`${currentTurn}'s turn. Select column (0-2):`)
+        Gameboard.board[selectRow][selectCol] = currentTurn
+    }
+    const checkWinner = function () {
 
         for (let i = 0; i <= 2; i++) {
             if (Gameboard.board[i][0] !== "" && Gameboard.board[i][0] === Gameboard.board[i][1] && Gameboard.board[i][1] === Gameboard.board[i][2]) {
-                this.finish = true
+                finish = true
                 Gameboard.showBoard()
                 Gameboard.announceWinner()
             }
             if (Gameboard.board[0][i] !== "" && Gameboard.board[0][i] === Gameboard.board[1][i] && Gameboard.board[1][i] === Gameboard.board[2][i]) {
-                this.finish = true
+                finish = true
                 Gameboard.showBoard()
                 Gameboard.announceWinner()
             }
         }
 
         if (Gameboard.board[0][0] !== "" && Gameboard.board[0][0] === Gameboard.board[1][1] && Gameboard.board[1][1] === Gameboard.board[2][2]) {
-            this.finish = true
+            finish = true
             Gameboard.showBoard()
             Gameboard.announceWinner()
         }
 
         if (Gameboard.board[0][2] !== "" && Gameboard.board[0][2] === Gameboard.board[1][1] && Gameboard.board[1][1] === Gameboard.board[2][0]) {
-            this.finish = true
+            finish = true
             Gameboard.showBoard()
             Gameboard.announceWinner()
         }
 
-        if (!Gameboard.board.flat().includes("") && !this.finish) {
-            this.finish = true
+        if (!Gameboard.board.flat().includes("") && !finish) {
+            finish = true
             Gameboard.showBoard()
             console.log("It's a draw.")
         }
-    },
-    playGame: function () {
-        while (this.finish === false) {
+    }
+    const playGame = function () {
+        while (finish === false) {
             Gameboard.showBoard()
-            this.selectRowCol()
-            this.checkWinner()
-            this.switchTurn()
+            selectRowCol()
+            checkWinner()
+            if (finish === false)
+                switchTurn()
         }
     }
-}
+
+    const getCurrentTurn = () => currentTurn
+
+    return { getCurrentTurn, playGame }
+})()
 
 
 
