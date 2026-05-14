@@ -18,7 +18,16 @@ let Gameboard = (function () {
     const announceWinner = function () {
         Display.displayText(`The winner is ${gameController.getCurrentTurn()}!!`)
     }
-    return { board, announceWinner }
+
+    const reset = () => {
+        for (let i = 0; i < 3; i++) {
+            for (let j = 0; j < 3; j++) {
+                board[i][j] = "";
+            }
+        }
+    };
+
+    return { board, announceWinner, reset }
 })()
 
 const Player = (name, symbol) => {
@@ -77,9 +86,17 @@ let gameController = (function () {
         }
     }
 
+    const resetGame = () => {
+        finish = false;
+        currentTurn = PlayerOne.symbol;
+        Gameboard.reset();
+        Display.displayBoard(Gameboard.board);
+        Display.displayText(`${currentTurn}'s turn`);
+    };
+
     const getCurrentTurn = () => currentTurn
 
-    return { getCurrentTurn, handleTurn }
+    return { getCurrentTurn, handleTurn, resetGame }
 })()
 
 const squares = document.querySelectorAll(".square")
@@ -90,4 +107,9 @@ squares.forEach((square) => {
         const col = e.target.dataset.col;
         gameController.handleTurn(row, col);
     })
+})
+
+const restart = document.querySelector("#restartBtn")
+restart.addEventListener("click", () => {
+    gameController.resetGame();
 })
